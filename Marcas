@@ -1,0 +1,45 @@
+USE estacionamento;
+CREATE TABLE marcas(
+	Marcas_ID INT NOT NULL AUTO_INCREMENT,
+    Nome_Marcas VARCHAR(255) NOT NULL,
+    Origem_Marcas VARCHAR(255) NOT NULL,
+    PRIMARY KEY (Marcas_ID)
+);
+CREATE TABLE Inventarios(
+	Inventarios_ID INT NOT NULL AUTO_INCREMENT,
+    Nome_Modelo VARCHAR(255) NOT NULL,
+    Transmissão VARCHAR(255) NOT NULL,
+    Motor VARCHAR(255) NOT NULL,
+    M_ID INT NOT NULL,
+    PRIMARY KEY (Inventarios_ID),
+	FOREIGN KEY (M_ID) REFERENCES marcas (Marcas_ID)
+);
+CREATE TABLE Clientes(
+	Clientes_ID INT NOT NULL AUTO_INCREMENT,
+    Nome_Cliente VARCHAR(255) NOT NULL,
+    Sobrenome VARCHAR(255) NOT NULL,
+    Endereço VARCHAR(255) NOT NULL,
+    PRIMARY KEY (Clientes_ID)
+    );
+    CREATE TABLE Nota_Fiscal(
+	Nota_ID INT NOT NULL AUTO_INCREMENT,
+    Nota_Empresa VARCHAR (255) NOT NULL,
+    Nota_Cliente VARCHAR (255) NOT NULL,
+    Data_Nota DATE NOT NULL,
+    PRIMARY KEY (Nota_ID)
+    );
+    INSERT INTO marcas (Nome_Marcas, Origem_Marcas)
+    VALUES ('ford','Estados Unidos'),
+			('chevrolet','Estados Unidos'),
+            ('volkswagen','Alemanha'),
+            ('fiat','Italia'),
+            ('peugeot','França');
+		
+    INSERT INTO Inventarios (Nome_Modelo, Transmissão, Motor, M_ID )
+    VALUES ('KA','manual de 5 marchas 6F15','ford','1'),
+			('Fiesta','caixa de câmbio IB5 de 5 marchas','ford','1'),
+            ('Gol','G1 a G8, 4 ou 5 marchas','volkswagen','3'),
+            ('Celta','conjunto de 5 marchas mais ré','chevrolet','2'),
+            ('Onix','de 6 marchas','chevrolet','2');
+            
+	
